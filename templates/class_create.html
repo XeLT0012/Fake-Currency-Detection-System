@@ -1,0 +1,158 @@
+<html>
+
+<head>
+    <title>Class Creation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <style>
+        body {
+            background-image: linear-gradient(44.8deg, rgba(255, 136, 102, 0.67) -53.1%, rgba(255, 221, 136, 0.28) 49%);
+        }
+
+        .gradient-bg {
+            background-image: radial-gradient(circle farthest-corner at 10% 20%, rgba(14, 174, 87, 1) 0%, rgba(12, 116, 117, 1) 90%);
+        }
+
+        .btn-1 {
+            background-color: rgba(14, 174, 87, 1);
+            color: white;
+            border-radius: 20px;
+        }
+
+        h2 {
+            font-family: 'Kanit', sans-serif;
+            font-size: 25px;
+        }
+
+        .nav-item1:hover {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            color: white;
+        }
+
+        .class-1{
+            background-color: #0069d9;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .nav-item2:hover{
+            background-color: #0069d9;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            color: white;
+        }
+
+        .navbar-expand-lg .navbar-nav .nav-link {
+            padding-right: 12px;
+            padding-left: 12px;
+        }
+
+        .nav-link1 {
+            position: absolute;
+            left: 83%;
+            top: 316%;
+            color: black;
+        }
+
+        .form-1 {
+            margin-top: 40px;
+        }
+
+        .form-2 {
+            margin-top: 40px;
+        }
+
+        .form-control {
+            font-family: 'Kanit', sans-serif;
+            width: 85%;
+            padding: 19px 0px;
+            margin: 8px 0;
+            background-color: transparent;
+            border-width: 0 0 2px;
+            border-color: #1E90FF;
+            word-spacing: 4px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-bottom: 2px solid #070d12;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg gradient-bg">
+        <a class="navbar-brand text-white" href="#">CurreN-ScaN</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                {% if session['user'] %}
+                <li class="nav-item1 class-1">
+                    <a class="nav-link text-white" href="http://localhost:5000/dropsession_admin">Logout</a>
+                </li>
+                {% endif %}
+                <li class="nav-item1">
+                    <a class="nav-link text-white" href="http://127.0.0.1:5000/model_1">Train model</a>
+                </li>
+                <li class="nav-item1">
+                    <a class="nav-link text-white" href="http://127.0.0.1:5000/script">Modify model</a>
+                </li>
+                <li class="nav-item1">
+                    <a class="nav-link text-white" href="http://127.0.0.1:5000/render_class">Create class</a>
+                </li>
+                <li class="nav-item1">
+                    <a class="nav-link text-white" href="http://127.0.0.1:5000/render_image">Upload image</a>
+                </li>
+                <li class="nav-item1">
+                    <a class="nav-link text-white" href="http://127.0.0.1:5000/predict_note">Predict</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container mt-3">
+        <div class="row">
+            <div class="col-md-6 form-1">
+                <form method="POST" action="/training_class_create" enctype='multipart/form-data'>
+                    <h2>CREATE TRAINING CLASS</h2>
+                    <div class="form-group">
+                        <label for="folder_name">Training folder name:</label>
+                        <input type="text" class="form-control" name="folder_name" id="folder_name">
+                    </div>
+                    <button type="submit" class="btn btn-1 nav-item2">Create training class</button>
+                </form>
+            </div>
+
+            <div class="col-md-6 form-2">
+                <form method="POST" action="/validation_class_create" enctype='multipart/form-data'>
+                    <h2>CREATE VALIDATION CLASS</h2>
+                    <div class="form-group">
+                        <label for="folder_name">Validation folder name:</label>
+                        <input type="text" class="form-control" name="folder_name" id="folder_name">
+                    </div>
+                    <button type="submit" class="btn btn-1 nav-item2">Create validation class</button>
+                </form>
+                <a class="nav-link1" href="#">{{ session['user'] }}</a>
+            </div>
+        </div>
+
+        <div class="mt-3">
+            {% for message in get_flashed_messages() %}
+            <div class="alert alert-primary" role="alert">
+                {{message|safe}}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+
+</html>

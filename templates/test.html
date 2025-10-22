@@ -1,0 +1,106 @@
+<html>
+
+<head>
+    <title>
+        Dashboard
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #F6F1E9;
+        }
+
+        .nav-item {
+            color: #4F200D;
+        }
+
+        .btn-1 {
+            background-color: rgba(14, 174, 87, 1);
+            color: white;
+        }
+
+        h1 {
+            font-family: 'Kanit', sans-serif;
+            font-size: 25px;
+        }
+
+        .dash {
+            position: absolute;
+            top: 25%;
+        }
+
+        .class-1 {
+            background-color: #FFD93D;
+            border-radius: 20px;
+        }
+
+        .nav-item:hover {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+        }
+
+        .navbar-expand-lg .navbar-nav .nav-link {
+            padding-right: 15px;
+            padding-left: 15px;
+        }
+
+        .btn-lg {
+            border-radius: 20px;
+            background-color: #FFD93D;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark gradient-bg">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                Welcome
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item class-1">
+                        <a class="nav-link " href="http://localhost:5000/admin">Admin</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="#">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="#">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="#">Contact us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container my-5">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-sm-12 col-md-8 col-lg-6 text-center dash">
+                <h1 class="display-4 ">CurreN-ScaN</h1>
+                <p class="lead ">Fake Currency Detection System is a state-of-the-art technology designed to
+                    identify
+                    counterfeit currency notes. With the rise in circulation of fake currency notes, it has become
+                    increasingly
+                    important
+                    to detect these notes to prevent financial loss and criminal activity.</p>
+                <a class="btn btn-lg" href="http://localhost:5000/login" role="button">Get Started</a>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>

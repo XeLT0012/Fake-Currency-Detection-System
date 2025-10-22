@@ -1,0 +1,211 @@
+<html>
+
+<head>
+  <title>
+    Registration Page
+  </title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100&display=swap" rel="stylesheet">
+
+  <style>
+    /* Global styles */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-image: linear-gradient( 174.2deg,  rgba(255,244,228,1) 7.1%, rgba(240,246,238,1) 67.4% );
+    }
+
+    /* Header styles */
+    h1 {
+      font-family: 'Kanit', sans-serif;
+      font-size: 25px;
+      left: 3%;
+      /* margin-top: 0.5em; */
+      position: absolute;
+      top: -22%;
+      color: white;
+    }
+
+    img {
+      display: block;
+      margin: 0 auto;
+      max-width: 45px;
+      height: auto;
+      margin-bottom: 1em;
+    }
+
+    form {
+      position: absolute;
+      top: 20%;
+      left: 13%;
+    }
+
+    /* Form styles */
+    .container {
+      width: 384px;
+      /* margin: 0 auto; */
+      top: 14%;
+      bottom: 14%;
+      right: 35%;
+      background-image: radial-gradient(circle farthest-corner at 10% 20%, rgba(14, 174, 87, 1) 0%, rgba(12, 116, 117, 1) 90%);
+      padding: 18px;
+      border-radius: 10px;
+      box-shadow: 17px 19px 10px -2px rgba(0, 0, 0, 0.1);
+      position: absolute;
+    }
+
+    .style_container {
+      position: absolute;
+      top: 14%;
+      bottom: 14%;
+      right: 20%;
+      left: 20%;
+      /* width: 70%; */
+      background-image: linear-gradient(44.8deg, rgba(255, 136, 102, 0.67) -53.1%, rgba(255, 221, 136, 0.28) 49%);
+      z-index: -3;
+      transform: skewY(-5deg);
+    }
+
+    label {
+      display: block;
+      margin-top: 16px;
+      font-size: 1.2em;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 85%;
+      padding: 19px 0px;
+      margin: 8px 0;
+      background-color: transparent;
+      border-width: 0 0 2px;
+      border-color: white;
+      word-spacing: 4px;
+    }
+
+    ::placeholder {
+      font-family: 'Kanit', sans-serif;
+      font-weight: bold;
+      opacity: 0.5;
+      font-size: 13px;
+      color: #ffffff;
+    }
+
+    input[type="submit"] {
+      font-family: 'Kanit', sans-serif;
+      background-color: #007bff;
+      color: white;
+      padding: -0.5em 1em;
+      border: none;
+      padding: 5px 71px;
+      border-radius: 10px;
+      margin-left: 13%;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 29px;
+    }
+
+    button {
+      font-family: 'Kanit', sans-serif;
+      background-color: #109142;
+      margin-left: 30%;
+      /* margin-bottom: -6em; */
+      color: white;
+      border: none;
+      padding: 5px 48px;
+      text-align: center;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 132%;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #007FFF;
+      opacity: 0.8;
+    }
+
+    button:hover {
+      background-color: #007FFF;
+      opacity: 0.8;
+    }
+
+    .p1 {
+      text-align: center;
+      position: absolute;
+      left: 27%;
+      top: 80%;
+    }
+
+    .p2 {
+      text-align: center;
+      position: absolute;
+      left: 33%;
+      top: 85%;
+    }
+
+    .a1 {
+      position: relative;
+      top: 62px;
+      left: 25px;
+      color: white;
+      text-decoration: none;
+    }
+
+    .a2 {
+      position: relative;
+      top: -25px;
+      left: 34px;
+      color: white;
+      text-decoration: none;
+    }
+  </style>
+
+
+</head>
+
+<body>
+
+  <div class="flashes">
+    {% for message in get_flashed_messages() %}
+    {{message2|safe}}
+    {% endfor %}
+
+  </div>
+
+  <div class="container">
+    <form method="post" action="/register" enctype='multipart/form-data'>
+
+      <h1>
+        REGISTRATION PAGE
+      </h1>
+
+      <input type="text" placeholder="ENTER YOUR NAME" name="NAME" size="15" required />
+
+      <input type="text" placeholder="ENTER YOUR PHONE-NUMBER" name="PHONE" size="10" required />
+
+      <input type="email" id="email" placeholder="ENTER YOUR E-MAIL" name="EMAIL" required />
+
+      <input type="Password" id="pass" placeholder="ENTER A PASSWORD" name="PASS" required>
+
+
+      <input type="submit" value="SIGN UP" />
+
+    </form>
+
+    <p class="p1"><a href="http://127.0.0.1:5000/login" class="a1">Already a member ?</a></p>
+    <p class="p2"><a href="http://127.0.0.1:5000/" class="a2">Go Back</a></p>
+  </div>
+
+  <div class="style_container"> </div>
+
+</body>
+
+</html>
